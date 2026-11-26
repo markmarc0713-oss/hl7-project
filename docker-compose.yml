@@ -1,0 +1,31 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: hl7_postgres
+    environment:
+      POSTGRES_USER: mirthadmin
+      POSTGRES_PASSWORD: mirthpassword
+      POSTGRES_DB: clinical_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+  mirth:
+    image: nextgenhealthcare/connect:latest
+    container_name: hl7_mirth
+    depends_on:
+      - postgres
+    ports:
+      - "8080:8080"
+      - "8443:8443"
+      - "6661:6661"
+      - "6662:6662"
+    environment:
+      - DATABASE=postgres
+      - DATABASE_URL=jdbc:postgresql://postgres:5432/clinical_db
+      - DATABASE_USERNAME=mirthadmin
+      - DATABASE_PASSWORD=mirthpassword
+
+volumes:
+  pg_data:
