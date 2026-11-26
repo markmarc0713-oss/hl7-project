@@ -8,13 +8,14 @@ An end-to-end healthcare interoperability pipeline built with **Mirth Connect (4
 
 ```mermaid
 flowchart LR
-    A[Python MLLP Client] -->|TCP/MLLP: ADT^A01| B(Channel 1: Hospital_ADT_Receiver)
-    B -->|Valid PID-3| C[Return MSA|AA]
-    B -->|Missing PID-3 MRN| D[Return MSA|AE Error]
+    A["Python MLLP Client"] -->|"TCP/MLLP: ADT^A01"| B("Channel 1: Hospital_ADT_Receiver")
+    B -->|"Valid PID-3"| C["Return MSA|AA"]
+    B -->|"Missing PID-3 MRN"| D["Return MSA|AE Error"]
 
-    A -->|TCP/MLLP: ORU^R01| E(Channel 2: Lab_ORU_Results_To_DB)
-    E -->|Dest 1: Parameterized SQL| F[(MySQL 8.0 Audit DB)]
-    E -->|Dest 2: JS FHIR Transformer| G[HAPI FHIR R4 Server /Observation]
+    A -->|"TCP/MLLP: ORU^R01"| E("Channel 2: Lab_ORU_Results_To_DB")
+    E -->|"Dest 1: Parameterized SQL"| F[("MySQL 8.0 Audit DB")]
+    E -->|"Dest 2: JS FHIR Transformer"| G["HAPI FHIR R4 Server /Observation"]
+
 ```
 
 ---
